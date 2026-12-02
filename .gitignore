@@ -63,3 +63,4 @@ temp/
 *.tmp
 tmp_*/
 annotation/
+results/fewshot/selected/
