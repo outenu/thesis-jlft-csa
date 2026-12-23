@@ -1,0 +1,15 @@
+{
+  "strategy": "hard",
+  "k": 500,
+  "seed": 123,
+  "epochs": 5,
+  "macro_f1": 0.47203922975210144,
+  "accuracy": 0.5201627166607712,
+  "common_errors_fixed": {
+    "-": {
+      "fixed": 107,
+      "total": 205
+    }
+  },
+  "common_errors_fixed_total": 107
+}

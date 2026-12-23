@@ -1,0 +1,14 @@
+{
+  "strategy": "zero-shot",
+  "k": 0,
+  "seed": 123,
+  "macro_f1": 0.8745497307549088,
+  "accuracy": 0.9349133356915458,
+  "common_errors_fixed": {
+    "-": {
+      "fixed": 12,
+      "total": 205
+    }
+  },
+  "common_errors_fixed_total": 12
+}

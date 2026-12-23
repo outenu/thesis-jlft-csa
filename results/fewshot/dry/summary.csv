@@ -1,0 +1,6 @@
+﻿strategy,k,n_seeds,macro_f1_mean,macro_f1_std,accuracy_mean,common_errors_fixed_mean
+zero-shot,0,1,0.1477,0.0,0.1733,87
+hard,10,1,0.1477,0.0,0.1733,87
+random,10,1,0.1477,0.0,0.1733,87
+hard,20,1,0.1477,0.0,0.1733,87
+random,20,1,0.1477,0.0,0.1733,87
