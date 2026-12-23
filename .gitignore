@@ -64,3 +64,4 @@ temp/
 tmp_*/
 annotation/
 results/fewshot/selected/
+results/fewshot/dry/

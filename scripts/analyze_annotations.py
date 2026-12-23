@@ -4,7 +4,7 @@
 使い方（~/Projects/thesis で実行）:
     python scripts/analyze_annotations.py
 
-入力:  annotation/xlmr_common.csv   XLM-R の3シード共通誤り（main_category を記入済み）
+入力:  annotation/xlmr_common.xlsx（なければ .csv）  XLM-R の3シード共通誤り（main_category を記入済み）
        annotation/mbert_only.csv    mBERT のみの共通誤り（比較用、記入済み）
        annotation/pilot.csv         予備試行（あれば自己一致率を計算）
 出力:  annotation/analysis/ 以下
@@ -39,10 +39,22 @@ NAMES_EN = {
 
 
 def load(path):
-    if not path.exists():
+    """同名の .xlsx があればそちらを優先して読む（なければ CSV）"""
+    xlsx = path.with_suffix(".xlsx")
+    if xlsx.exists():
+        from openpyxl import load_workbook
+        ws = load_workbook(xlsx, read_only=True).active
+        it = ws.iter_rows(values_only=True)
+        header = [str(h) for h in next(it)]
+        rows = [{h: ("" if v is None else str(v)) for h, v in zip(header, vals)} for vals in it if any(v is not None for v in vals)]
+        for r in rows:
+            if r.get("seconds", "").endswith(".0"):
+                r["seconds"] = r["seconds"][:-2]
+    elif path.exists():
+        with path.open(encoding="utf-8-sig", newline="") as f:
+            rows = list(csv.DictReader(f))
+    else:
         return []
-    with path.open(encoding="utf-8-sig", newline="") as f:
-        rows = list(csv.DictReader(f))
     for r in rows:
         r["main_category"] = (r.get("main_category") or "").strip().upper()
         r["sub_list"] = [s.strip().upper() for s in (r.get("sub_category") or "").replace("、", ",").split(",") if s.strip()]
